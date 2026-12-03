@@ -1426,7 +1426,7 @@ function tekenTour(){
   box.innerHTML=`<div class="tour-gat" style="top:${r.top-pad}px;left:${r.left-pad}px;width:${r.width+2*pad}px;height:${r.height+2*pad}px;border-radius:${rond+pad}px"></div>
     <svg class="tour-pijl" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"></svg>
     <div class="tour-wolk" role="dialog" aria-modal="true" aria-label="${esc(st.kop)}">
-      <div class="tour-kop"><p class="tour-label">Uitleg ${TS+1} van ${TOUR.length}</p>${laatste?"":'<button class="link" id="tour-over">Overslaan</button>'}</div><h3>${esc(st.kop)}</h3><p>${esc(st.tekst)}</p>
+      <div class="tour-kop"><p class="tour-label">Uitleg ${TS+1} van ${TOUR.length}</p>${S.welkom?'<button class="link" id="tour-over">Sluiten</button>':""}</div><h3>${esc(st.kop)}</h3><p>${esc(st.tekst)}</p>
       <div class="tour-nav">${TS?'<button class="secundair" id="tour-terug">Vorige</button>':"<span></span>"}<button class="primair" id="tour-verder">${laatste?"Aan de slag!":"Volgende"}</button></div></div>`;
   // wolkje onder het doel als het past, anders erboven; ertussen ruimte voor de pijl
   const w=box.querySelector(".tour-wolk"), h=w.offsetHeight, gat=40, boven=r.top-pad, onder=r.bottom+pad;
@@ -1460,7 +1460,7 @@ function instellen(i=0){
     kleurtype:`<h1>Weet je je kleurtype?</h1><p class="mut">Dan kiest Ta-daa kleuren die je goed staan. Weet je het niet? Geen probleem.</p>
       <div class="keuzelijst">${Object.entries(KLEURTYPES).map(([k,w])=>`<button class="secundair" data-kt="${k}" aria-pressed="${p.kleurtype===k}">${w[0]}${k!=="onbekend"?`<small>${w[1]}</small>`:""}</button>`).join("")}</div>`};
   app.innerHTML=`<div class="instellen"><p class="tour-label">Vraag ${i+1} van ${vragen.length}</p>${inhoud[v]}
-    <div class="tour-nav instellen-nav">${i?'<button class="link" id="vorige">Vorige</button>':'<button class="link" id="slaover">Sla over</button>'}<button class="primair" id="verder">${laatste?"Klaar":"Volgende"}</button></div>
+    <div class="tour-nav instellen-nav">${i?'<button class="secundair" id="vorige">Vorige</button>':"<span></span>"}<button class="primair" id="verder">${laatste?"Klaar":"Volgende"}</button></div>
     <p class="mut" style="text-align:center;margin-top:10px;font-size:13px">Je kunt dit later altijd aanpassen bij Dit ben ik.</p></div>`;
   const zet=f=>{S.profiel=p;f(p);bewaar();_ideeCache=null;instellen(i);};
   app.querySelectorAll("[data-afd]").forEach(b=>b.onclick=()=>zet(p=>p.afdeling=b.dataset.afd));
@@ -1469,7 +1469,6 @@ function instellen(i=0){
   const klaar=()=>{S.profiel=p;S.ingesteld=true;bewaar();toon();};
   $("#verder").onclick=()=>laatste?klaar():instellen(i+1);
   if($("#vorige")) $("#vorige").onclick=()=>instellen(i-1);
-  if($("#slaover")) $("#slaover").onclick=klaar;
   scrollTo(0,0);
 }
 function welkom(){ setTimeout(startTour,50); app.innerHTML=""; }
