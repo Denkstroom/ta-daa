@@ -1372,16 +1372,14 @@ function labelVel(id){ // gevoel en details van een stuk aanpassen
 /* ================= Welkom, uitleg, privacy, back-up (alleen op de website) ================= */
 const isApp=()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;}catch(e){return false;}};
 const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent||"")||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-// Welke browser? Zodat de uitleg niet altijd 'Safari' zegt (Irene, 2026-12-03)
-const browserNaam=()=>{const u=navigator.userAgent||"";return /CriOS/.test(u)?"Chrome":/FxiOS|Firefox/.test(u)?"Firefox":/EdgiOS|Edg\//.test(u)?"Edge":/SamsungBrowser/.test(u)?"Samsung Internet":/Chrome/.test(u)?"Chrome":/Safari/.test(u)?"Safari":"je browser";};
 const isAndroid=()=>/Android/.test(navigator.userAgent||"");
 const WAT_IS_TADAA=`<p class="wat">Vul je online kledingkast en krijg verrassende outfits voor je mood én het weer. En hangt er iets al maanden te verstoffen? Dan geeft Ta-daa je een duwtje om het weg te doen.</p><p class="mut">Alles wordt op je eigen telefoon opgeslagen.</p>`;
 // Eerst: zet Ta-daa op je beginscherm (zoals HopHap). Pas in de app zelf volgt de handleiding.
 // Zoals HopHap (Irene, 2026-12-03): in de browser staat op Vandaag een uitroepteken. Tik = waarom het beginscherm beter is.
 function beginschermVel(){
-  const ios=isIOS(), b=browserNaam();
+  const ios=isIOS();
   vel(`<div class="vel-kop"><h2>Zet Ta-daa op je beginscherm</h2><button class="sluit" aria-label="Sluiten">${ICO.x}</button></div>
-    <p class="mut" style="margin-bottom:12px">${ios&&b==="Safari"?"Je gebruikt Ta-daa nu in Safari. Open je Ta-daa een week niet, dan wist Safari je kast. Ook als je je geschiedenis wist, ben je alles kwijt. Op je beginscherm blijft alles bewaard.":ios?`Je gebruikt Ta-daa nu in ${b}. Open je Ta-daa een tijdje niet, dan kan ${b} je kast wissen. Ook als je je geschiedenis wist, ben je alles kwijt. Op je beginscherm blijft alles bewaard.`:`Je gebruikt Ta-daa nu in ${b}. Wis je je geschiedenis, of raakt je telefoon vol, dan kan je kast weg zijn. Op je beginscherm blijft alles bewaard.`}</p>
+    <p class="mut" style="margin-bottom:12px">${ios?"Je gebruikt Ta-daa nu in je browser. Open je Ta-daa een tijdje niet, dan kan je browser je kast wissen. Ook als je je geschiedenis wist, ben je alles kwijt. Op je beginscherm blijft alles bewaard.":"Je gebruikt Ta-daa nu in je browser. Wis je je geschiedenis, of raakt je telefoon vol, dan kan je kast weg zijn. Op je beginscherm blijft alles bewaard."}</p>
     ${beginschermStappen()}
     <p class="mut" style="margin:12px 0">${ios?"<b>Let op:</b> je kast gaat niet vanzelf mee naar de app op je beginscherm. Maak dus eerst een back-up: Dit ben ik → Over Ta-daa → Back-up maken of terugzetten. Zet die daarna in de app terug, op dezelfde plek.":"Je kast gaat vanzelf mee naar de app op je beginscherm."}</p>
     <button class="primair" id="let-ok" style="width:100%">Oké, ik doe het</button>`);
@@ -1400,10 +1398,10 @@ function beginschermStappen(){ // zoals HopHap: nummer, icoontje, korte zin
 }
 function beginscherm(){
   app.innerHTML=`<div class="midden"><span class="spg-groot">${SPG}</span><h1 class="welkom-kop">Hoi, welkom bij Ta-daa!</h1>
-    <p class="wat">Vul je online kledingkast en krijg verrassende outfits voor je mood én het weer. En hangt er iets al maanden te verstoffen? Dan geeft Ta-daa je een duwtje om het weg te doen. Alles blijft op je telefoon.</p>
-    <p class="mut">Zet Ta-daa eerst op je beginscherm. Dan werkt hij als een echte app en blijft je kast bewaard.</p></div>
+    <p class="wat">Vul je online kledingkast en krijg verrassende outfits voor je mood én het weer. En hangt er iets al maanden te verstoffen? Dan geeft Ta-daa je een duwtje om het weg te doen.</p>
+    <p class="mut">Zet hem op je beginscherm, dan werkt hij als een echte app. Alles wat je invult, blijft op je eigen telefoon.</p></div>
   ${beginschermStappen()}
-  <button class="link" id="browser">Liever in de browser gebruiken</button>`;
+  <button class="link" id="browser">Liever in je browser gebruiken</button>`;
   $("#browser").onclick=()=>{try{localStorage.setItem("tadaa-browser","1");}catch(e){} toon();};
   scrollTo(0,0);
 }
