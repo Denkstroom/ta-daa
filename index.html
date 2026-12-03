@@ -262,6 +262,9 @@ input[type=range]{width:100%;margin:8px 0 0;accent-color:var(--accent);height:28
 .stuk span{display:block;font-size:12px;line-height:1.2;margin:5px 2px 2px;min-height:2.4em}
 .stuk small{display:block;font-size:11px;color:var(--mut);margin:0 2px 2px;min-height:1.3em}
 .nieuw-hart{position:absolute;top:-14px;right:-12px;width:40px;height:40px;transform:rotate(10deg);z-index:2}.nieuw-pol .nieuw-hart svg{display:block;width:100%;height:100%;aspect-ratio:auto;background:none}
+.kop-let{order:3;margin-left:auto;flex:none;width:44px;height:44px;min-height:0;padding:0;background:none;border:0;box-shadow:none;transform:rotate(8deg);animation:let-tik 4s ease-in-out 1s 3}.kop-let svg{display:block;width:100%;height:100%}
+@keyframes let-tik{0%,85%,100%{transform:rotate(8deg)}90%{transform:rotate(-6deg) scale(1.1)}95%{transform:rotate(14deg) scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.kop-let{animation:none}}
 .groot-wrap{position:relative}.fav-knop{position:absolute;top:8px;right:8px;width:52px;height:52px;min-height:0;padding:0;margin:0;background:none;border:0;box-shadow:none;transform:rotate(10deg);transition:transform .15s}.fav-knop:active{transform:rotate(10deg) scale(.88)}.fav-knop svg{display:block;width:100%;height:100%}
 .groot{width:100%;max-height:38vh;object-fit:contain;background:var(--foto);border-radius:18px;display:block;margin-bottom:12px}
 .voortgang{height:4px;background:var(--lijn);border-radius:4px;margin:4px 0 12px}
@@ -913,7 +916,7 @@ function vandaag(){
     :laatst&&(new Date(vandaagDatum())-new Date(laatst.datum))/864e5>=30?["Je kast","Hallo? Leef je nog? Je kast mist je."]:null;
   const weerNaam=WEER.find(w=>w[0]===weerNu())[1], zinNaam=ZIN.find(z=>z[0]===zinNu())[1];
   const zegt=politie?MODEPOLITIE[politie]:ei?ei[1]:sug?`Je slaat ${sug.paar[0]} met ${sug.paar[1]} vaak over. Zal ik die kleuren nooit meer samen doen?`:vast.length?`Met je ${vast.map(id=>K[id].naam.toLowerCase()).join(" en je ")}. Goede keuze!`:"Wat wil je aan?";
-  app.innerHTML=`<div class="spg-kop">${SPG}<div><h1>${groet()}</h1><p class="mut"${politie||ei||sug?' role="status"':""}>${zegt}</p>${sug&&!politie&&!ei?`<div class="spg-vraag"><button class="keuze" data-sug-nee="${sug.paar.join("+")}">Nee, laat maar</button><button class="keuze ja" data-sug-ja="${sug.paar.join("+")}">Ja, nooit samen</button></div>`:""}</div></div>
+  app.innerHTML=`<div class="spg-kop">${SITE&&!isApp()?`<button class="kop-let" id="kop-let" aria-label="Belangrijk: zet Ta-daa op je beginscherm">${UITROEP}</button>`:""}${SPG}<div><h1>${groet()}</h1><p class="mut"${politie||ei||sug?' role="status"':""}>${zegt}</p>${sug&&!politie&&!ei?`<div class="spg-vraag"><button class="keuze" data-sug-nee="${sug.paar.join("+")}">Nee, laat maar</button><button class="keuze ja" data-sug-ja="${sug.paar.join("+")}">Ja, nooit samen</button></div>`:""}</div></div>
   <div class="keuzes"><button class="keuze" id="weerknop" aria-label="Weer: ${weerNaam}. Tik om te wisselen">Weer: <b>${weerNaam}</b></button>
     <button class="keuze" id="zinknop" aria-label="Zin in: ${zinNaam}. Tik om te wisselen">Zin in: <b>${zinNaam}</b></button></div>
   ${tip?`<div class="tafel tipkaart" role="group" aria-label="Tip van Ta-daa"><span class="tip-label">Tip van Ta-daa!</span><span class="silvak">${silhouet(tip)}</span><h3>${esc(tipNaam(tip))}</h3><p class="mut" style="margin:0;font-size:14px">Past bij ${tip.aantal} dingen die je al hebt, zoals:</p><div class="tip-strook">${tip.met.slice(0,4).map(id=>`<img src="${K[id].foto}" alt="${esc(K[id].naam)}">`).join("")}</div></div>
@@ -955,6 +958,7 @@ function vandaag(){
   if($("#naarkast")) $("#naarkast").onclick=()=>{tab="kast";kast.w="kast";toon();};
   if($("#naarregels")) $("#naarregels").onclick=()=>{tab="ik";ik.sub="regels";toon();};
   if($("#naarlabel")) $("#naarlabel").onclick=()=>{tab="kast";kast.w="kast";markeerMenu();const r=teLabelen();r.length?labelStap(r[0].id):toon();};
+  if($("#kop-let")) $("#kop-let").onclick=beginschermVel;
   $("#weerknop").onclick=()=>{const i=WEER.findIndex(w=>w[0]===weerNu());S.weerVandaag={datum:vandaagDatum(),weer:WEER[(i+1)%3][0]};bewaar();_ideeCache=null;plek=0;toonOutfit=null;vandaag();};
   $("#zinknop").onclick=()=>{const i=ZIN.findIndex(z=>z[0]===zinNu()),n=ZIN[(i+1)%ZIN.length][0];behoefte=n==="alles"?{}:{[n]:true};plek=0;toonOutfit=null;vandaag();};
 }
@@ -1371,6 +1375,16 @@ const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent||"")||(navigator.pla
 const isAndroid=()=>/Android/.test(navigator.userAgent||"");
 const WAT_IS_TADAA=`<p class="wat">Vul je online kledingkast en krijg verrassende outfits voor je mood én het weer. En hangt er iets al maanden te verstoffen? Dan geeft Ta-daa je een duwtje om het weg te doen.</p><p class="mut">Alles wordt op je eigen telefoon opgeslagen.</p>`;
 // Eerst: zet Ta-daa op je beginscherm (zoals HopHap). Pas in de app zelf volgt de handleiding.
+// Zoals HopHap (Irene, 2026-12-03): in de browser staat op Vandaag een uitroepteken. Tik = waarom het beginscherm beter is.
+function beginschermVel(){
+  const ios=isIOS();
+  vel(`<div class="vel-kop"><h2>Zet Ta-daa op je beginscherm</h2><button class="sluit" aria-label="Sluiten">${ICO.x}</button></div>
+    <p class="mut" style="margin-bottom:12px">${ios?"Je gebruikt Ta-daa nu in Safari. Open je Ta-daa een week niet, dan wist Safari je kast. Ook als je je geschiedenis wist, ben je alles kwijt. Op je beginscherm blijft alles bewaard.":"Je gebruikt Ta-daa nu in de browser. Wis je je geschiedenis, of raakt je telefoon vol, dan kan je kast weg zijn. Op je beginscherm blijft alles bewaard."}</p>
+    ${beginschermStappen()}
+    <p class="mut" style="margin:12px 0">${ios?"<b>Let op:</b> je kast gaat niet vanzelf mee naar de app op je beginscherm. Maak dus eerst een back-up: Dit ben ik → Over Ta-daa → Back-up maken of terugzetten. Zet die daarna in de app terug, op dezelfde plek.":"Je kast gaat vanzelf mee naar de app op je beginscherm."}</p>
+    <button class="primair" id="let-ok" style="width:100%">Oké, ik doe het</button>`);
+  $("#let-ok").onclick=sluit;
+}
 const moetEerstBeginscherm=()=>{try{return SITE&&!isApp()&&!localStorage.getItem("tadaa-browser");}catch(e){return false;}};
 function beginschermStappen(){ // zoals HopHap: nummer, icoontje, korte zin
   const ic=d=>`<svg class="ico" viewBox="0 0 24 24">${d}</svg>`;
@@ -1462,7 +1476,7 @@ function welkom(){ setTimeout(startTour,50); app.innerHTML=""; }
 function uitleg(onderwerp,van="ik"){
   const terug=`<button class="terug" id="terug">${ICO.terug}${ik.sub==="over"?"Over Ta-daa":"Dit ben ik"}</button>`;
   const T={
-    werkt:`<h1>Hoe werkt Ta-daa?</h1>${WAT_IS_TADAA}${stappenHtml()}<div class="tip"><b>Zo leert Ta-daa je kennen</b>Op Vandaag krijg je één outfit voor nu. Elke derde outfit is een nieuw idee van Ta-daa. Heb je een favoriet kledingstuk? Tik erop in je Kast en zet Favoriet aan. Dan maakt Ta-daa er vaker nieuwe outfits mee. Weet je al wat je aan wilt? Tik op dat kledingstuk en kies Zet vast. Na het dragen vraagt Ta-daa hoe het voelde. Sla je bepaalde kleuren vaak over, dan vraagt het spiegeltje of ze nooit meer samen mogen. Bij je Kast staat af en toe een Tip van Ta-daa: een kledingstuk dat goed bij je kast zou passen.</div><p class="mut">Ta-daa gebruikt geen AI. Alle voorstellen komen uit regels en uit wat jij zelf aangeeft.</p>`,
+    werkt:`<h1>Hoe werkt Ta-daa?</h1>${WAT_IS_TADAA}${stappenHtml()}<div class="tip"><b>Zo leert Ta-daa je kennen</b>Op Vandaag krijg je één outfit voor nu. Elke derde outfit is een nieuw idee van Ta-daa. Heb je een favoriet kledingstuk? Tik erop in je Kast en dan op het hartje. Dan maakt Ta-daa er vaker nieuwe outfits mee. Weet je al wat je aan wilt? Tik op dat kledingstuk en kies Zet vast. Na het dragen vraagt Ta-daa hoe het voelde. Sla je bepaalde kleuren vaak over, dan vraagt het spiegeltje of ze nooit meer samen mogen. Bij je Kast staat af en toe een Tip van Ta-daa: een kledingstuk dat goed bij je kast zou passen.</div><p class="mut">Ta-daa gebruikt geen AI. Alle voorstellen komen uit regels en uit wat jij zelf aangeeft.</p>`,
     scherm:`<h1>Zet Ta-daa op je beginscherm</h1>
       <div class="blok"><h2>iPhone (Safari)</h2><ol class="kort"><li>Tik onderin op het deel-icoon: het vierkantje met de pijl omhoog.</li><li>Kies <b>Zet op beginscherm</b>.</li><li>Tik op <b>Voeg toe</b>.</li></ol></div>
       <div class="blok"><h2>Android (Chrome)</h2><ol class="kort"><li>Tik rechtsboven op de drie puntjes.</li><li>Kies <b>App installeren</b> of <b>Toevoegen aan startscherm</b>.</li><li>Bevestig.</li></ol></div>
