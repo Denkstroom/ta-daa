@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Ta-daa: vul je online kledingkast en krijg verrassende outfits, match je mood én het weer. Ta-daa tipt wat je kast nog mist, en geeft je een duwtje als iets al maanden hangt te verstoffen.">
+<meta name="description" content="Ta-daa, vul je online kledingkast en krijg verrassende outfits. Match je mood én het weer. Ta-daa tipt wat je kast nog mist, en geeft je een duwtje als iets al maanden hangt te verstoffen.">
 <meta name="theme-color" content="#fdf6f0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#22090f" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1373,7 +1373,7 @@ function labelVel(id){ // gevoel en details van een stuk aanpassen
 const isApp=()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;}catch(e){return false;}};
 const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent||"")||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const isAndroid=()=>/Android/.test(navigator.userAgent||"");
-const WAT_IS_TADAA=`<p class="wat">Vul je online kledingkast en krijg verrassende outfits, match je mood én het weer. Ta-daa tipt wat je kast nog mist, en geeft je een duwtje als iets al maanden hangt te verstoffen.</p><p class="mut">Alles wordt op je eigen telefoon opgeslagen.</p>`;
+const WAT_IS_TADAA=`<p class="wat">Vul je online kledingkast en krijg verrassende outfits. Match je mood én het weer. Ta-daa tipt wat je kast nog mist, en geeft je een duwtje als iets al maanden hangt te verstoffen.</p><p class="mut">Alles wordt op je eigen telefoon opgeslagen.</p>`;
 // Eerst: zet Ta-daa op je beginscherm (zoals HopHap). Pas in de app zelf volgt de handleiding.
 // Zoals HopHap (Irene, 2026-12-03): in de browser staat op Vandaag een uitroepteken. Tik = waarom het beginscherm beter is.
 function beginschermVel(){
@@ -1398,7 +1398,7 @@ function beginschermStappen(){ // zoals HopHap: nummer, icoontje, korte zin
 }
 function beginscherm(){
   app.innerHTML=`<div class="midden"><span class="spg-groot">${SPG}</span><h1 class="welkom-kop">Hoi, welkom bij Ta-daa!</h1>
-    <p class="wat">Vul je online kledingkast en krijg verrassende outfits, match je mood én het weer. Ta-daa tipt wat je kast nog mist, en geeft je een duwtje als iets al maanden hangt te verstoffen.</p>
+    <p class="wat">Vul je online kledingkast en krijg verrassende outfits. Match je mood én het weer. Ta-daa tipt wat je kast nog mist, en geeft je een duwtje als iets al maanden hangt te verstoffen.</p>
     <p class="mut">Zet hem op je beginscherm, dan werkt hij als een echte app. Alles wat je invult, blijft op je eigen telefoon.</p></div>
   ${beginschermStappen()}
   <button class="link" id="browser">Liever in je browser gebruiken</button>`;
