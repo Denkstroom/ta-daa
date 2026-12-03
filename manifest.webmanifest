@@ -1,7 +1,7 @@
 {
  "name": "Ta-daa!",
  "short_name": "Ta-daa!",
- "description": "Vul je online kledingkast en krijg verrassende outfits voor je mood \u00e9n het weer. Ta-daa tipt wat je kast nog mist, en geeft je een duwtje als iets al maanden hangt te verstoffen.",
+ "description": "Vul je online kledingkast en krijg verrassende outfits: match je mood \u00e9n het weer. Ta-daa tipt wat je kast nog mist, en geeft je een duwtje als iets al maanden hangt te verstoffen.",
  "lang": "nl",
  "start_url": "./",
  "scope": "./",
